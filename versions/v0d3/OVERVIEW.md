@@ -25,11 +25,11 @@ not yet specified.
 
 ## Roles
 
-[Roles](ROLES.md) cover focused interactions: **I/O** routes live output and
-hub confirmations to the initiating interface; **Raw** carries free-form
-text; **Hint** provides capability help via `?`; **Test** describes expected
-message exchanges; **Health** checks participating nodes; and **Witness**
-observes protocol traffic.
+[Roles](ROLES.md) cover focused interactions: **I/O** handles interactive
+exchanges such as hub confirmations; **Stream** receives live response fields;
+**Raw** carries free-form text; **Hint** provides capability help via `?`;
+**Test** describes expected message exchanges; **Health** checks participating
+nodes; and **Witness** observes protocol traffic.
 
 ---
 

@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 # Spore OS Protocol — Wire Grammar
 **Version:** v0d3
 
-Messages are newline-delimited plaintext. See [ERRORS.md](ERRORS.md) for errors.
+The wire uses newline-delimited plaintext. See [ERRORS.md](ERRORS.md) for errors.
 
 ## Request
 
@@ -43,8 +43,8 @@ Broadcasts also appear in the [witness stream](ROLES.md#witness).
 
 ### Capability
 
-A capability is a single token; dots are a naming convention. Capabilities are
-declared in node manifests.
+A capability is a single token; dots are a
+naming convention. Capabilities are declared in node manifests.
 
 A trailing `?` on a capability token requests a [hint](ROLES.md#hint)
 instead of invoking the capability, for example `clock.get_time?`.
@@ -72,21 +72,38 @@ and false when absent. Booleans instead use an explicit `true` or `false`.
 | Boolean | `enabled=true` |
 | Array | `items=[a, b, c]` |
 | Object | `point={x: 1, y: 2}` |
-| Block | `content=<<` |
+| String with line breaks | `content="first line\nsecond line\n"` |
 
 Single-quoted strings are literal. Double-quoted strings recognize `\\`, `\"`,
 `\n`, `\r`, and `\t`; other backslash sequences remain unchanged.
 
-A block starts with `key=<<` and ends at a line beginning with `>>`. Its content
-is raw. Tokens after `>>` are parsed as arguments and may open another block;
-the message completes when no blocks remain open. `<<` must be a named value,
-and `>>` must be the first token on its line. The handle can appear on the
-opening line or a closing line.
+Use `\n` and `\r` in double-quoted strings to encode line breaks inside a
+value. These escapes preserve the value without adding physical lines to
+the wire message. `<<` and `>>` inside quoted values are literal text.
 
 The hub injects `cast=` on forwarded requests and broadcasts. For direct calls
 it identifies the caller; for delegated calls it is `actor:origin`. The actor
 receives the response, while ordinary authorization uses the origin. Nodes
 cannot supply `cast=` themselves.
+
+## Streamed responses
+
+The opening line identifies the request by handle and capability. It can
+carry ordinary response fields and flags and declares at least one streamed
+string field with `key=<<`. It does not carry completion status. Each field
+is declared once; streamed field names cannot contain `:`, `<`, or `>`.
+
+```text
+~h1:command flag arg=okay value=<< value2=<<
+~h1:value<< Here is where it starts.\n
+~h1:value2<< Meanwhile, "value2" can arrive first.\n
+~h1:value<<   And here is the rest.
+~h1:value>>
+~h1:value2>>
+~h1:command ok capture=example.node
+```
+
+Start a chunk with `//` to exclude it from the output.
 
 ## Piping
 

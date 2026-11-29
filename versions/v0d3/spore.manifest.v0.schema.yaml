@@ -92,9 +92,13 @@ properties:
     items:
       type: string
       enum:
+        - io
+        - stream
         - raw
         - hint
         - witness
+        - health
+        - test
     default: []
 
   api:

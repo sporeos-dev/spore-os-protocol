@@ -9,8 +9,14 @@ Nodes declare roles in their manifest.
 
 ## I/O
 
-Live output and hub confirmations follow the initiating interface.
-Neither replaces the [final response](REQUEST.md). Wire syntax is open.
+The `io` role identifies an interface for interactive exchanges, such as
+confirmations. These interactions are distinct from streamed response fields.
+
+## Stream
+
+Live output streams, including [working output](GRAMMAR.md#streamed-responses)
+that is not included in the final response. This does not replace the final
+response of a request.
 
 ## Raw
 

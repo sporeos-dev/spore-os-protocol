@@ -5,8 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 # Spore OS Protocol — Request
 
-A capability call gets one `ok` or `error` reply under the same handle,
-even with no outputs. Live [I/O](ROLES.md#io) is separate.
+A capability call gets one logical reply under the same handle, ending in
+`ok` or `error` even with no outputs. A reply can deliver
+[streamed fields](GRAMMAR.md#streamed-responses) before its completion line.
+Hub confirmations are a separate [I/O interaction](ROLES.md#confirmations).
 
 ## Example: Get the time
 
