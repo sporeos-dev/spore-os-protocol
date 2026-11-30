@@ -84,7 +84,7 @@ properties:
       - spore
       - hyphae
 
-  # raw and hint not yet implemented
+  # hint not yet implemented
   # look in v0d3
   roles:
     type: array

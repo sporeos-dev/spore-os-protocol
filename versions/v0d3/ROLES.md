@@ -20,13 +20,12 @@ response of a request.
 
 ## Raw
 
-Address a Raw node by ID to send free-form text, not arguments or flags.
-Handle placement is open.
-
-**Example: Send literal text to a bridge (handle omitted)**
+Address the node by ID or unique abbreviation. The hub wraps the text before
+the trailing handle as `raw=` and routes it as a normal request.
 
 ```text
-dev.sporeos.foundry.git status
+git status ~h1
+→ dev.sporeos.foundry.git raw="status" ~h1 cast=caller
 ```
 
 ## Hint

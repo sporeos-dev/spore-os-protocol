@@ -15,6 +15,8 @@ capability [key=value ...] [flag ...] ~handle
 ```
 
 The hub adds `cast=` and routes the request to the node exposing the capability.
+For a [raw-role](ROLES.md#raw) address, the hub wraps the text before the
+trailing handle as a `raw=` string instead of parsing it as Spore fields or pipes.
 
 ## Response
 
