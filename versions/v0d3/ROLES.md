@@ -20,12 +20,19 @@ response of a request.
 
 ## Raw
 
-Address the node by ID or unique abbreviation. The hub wraps the text before
-the trailing handle as `raw=` and routes it as a normal request.
+Address the node by ID or unique abbreviation. The required `~handle` and
+optional `cwd=` can appear in either order, anywhere after the address. They
+must be whitespace-separated tokens outside quotes, arrays, and objects.
+If repeated, the hub uses the first handle and the last `cwd=` value and
+removes all of those tokens. The hub wraps the remaining text as `raw=`
+without interpreting other fields or pipes and routes it as a normal request.
 
 ```text
 git status ~h1
 → dev.sporeos.foundry.git raw="status" ~h1 cast=caller
+
+git ~h2 status cwd="/Work/my repo" --short
+→ dev.sporeos.foundry.git raw="status --short" cwd="/Work/my repo" ~h2 cast=caller
 ```
 
 ## Hint
