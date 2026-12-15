@@ -37,11 +37,16 @@ git ~h2 status cwd="/Work/my repo" --short
 
 ## Hint
 
-A trailing `?` asks for help, not execution. The hub can answer from the
-manifest and ask the owning node for more detail.
+A leading `?` requests a hint about the text that follows without executing it.
+
+The hub gathers its own hints and can send the context as `body=` to
+`<node-id>.hint` on a matching `hint` node. It returns one combined reply
+as `~handle:?`. Matching and result fields are unspecified.
 
 ```text
-capability?
+Caller -> Hub: ? example.guide sta ~h1 cwd="/work"
+Hub -> Node:   example.guide.hint body="example.guide sta" cwd="/work" ~h2 cast=SPORE.hub:caller
+Hub -> Caller: ~h1:? suggestions=["example.guide status"] ok capture=SPORE.hub
 ```
 
 ## Test
