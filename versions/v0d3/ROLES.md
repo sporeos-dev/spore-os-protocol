@@ -37,16 +37,16 @@ git ~h2 status cwd="/Work/my repo" --short
 
 ## Hint
 
-A leading `?` requests a hint about the text that follows without executing it.
+A leading `?` is request shorthand for asking for a hint about the text that
+follows without executing it.
 
 The hub gathers its own hints and can send the context as `body=` to
-`<node-id>.hint` on a matching `hint` node. It returns one combined reply
-as `~handle:?`. Matching and result fields are unspecified.
+`<node-id>.hint` on a matching `hint` node, then combines the results.
+Matching is unspecified.
 
 ```text
 Caller -> Hub: ? example.guide sta ~h1 cwd="/work"
 Hub -> Node:   example.guide.hint body="example.guide sta" cwd="/work" ~h2 cast=SPORE.hub:caller
-Hub -> Caller: ~h1:? suggestions=["example.guide status"] ok capture=SPORE.hub
 ```
 
 ## Test
