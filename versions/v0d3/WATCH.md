@@ -8,6 +8,10 @@ SPDX-License-Identifier: Apache-2.0
 A watch observes a caller's selection and sends events to that caller.
 A quiet watch can stay active. Either the caller or the provider can end it.
 
+Providers declare watches under `watches` in the [node manifest](MANIFEST.md#capabilities).
+Each declaration names the watch, describes it, and specifies its risk level.
+It can also list arguments accepted at attach time and fields sent in events.
+
 In these sketches, `attach` gets an `ok` reply but keeps its handle alive.
 `emit` delivers an event; `detach` asks to stop; `end` releases the handle
 and may carry a final event. The syntax is provisional.
