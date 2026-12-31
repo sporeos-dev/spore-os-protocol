@@ -129,6 +129,20 @@ properties:
       $ref: "#/definitions/capability_entry"
     default: []
 
+  guards:
+    type: array
+    description: Fully qualified request capabilities this node guards.
+    items:
+      type: string
+    default: []
+
+  mutates:
+    type: array
+    description: Fully qualified request capabilities this node mutates.
+    items:
+      type: string
+    default: []
+
   notes:
     type: array
     items:
