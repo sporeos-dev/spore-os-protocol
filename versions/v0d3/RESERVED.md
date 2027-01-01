@@ -55,7 +55,6 @@ on each copy.
 | `~` | Prefix for caller-supplied handles; `~handle:subject` binds a response to a call. |
 | `<<`, `>>` | Markers for [streamed response fields](GRAMMAR.md#streamed-responses). `<` and `>` are reserved in handles, capability names, and streamed field names. |
 | `//` | Marks working output only at the start of a streamed chunk's payload. |
-| `?` | Capability suffix reserved for [Hint](ROLES.md#hint); capability names cannot end in `?`. |
 | `\|` | Pipe separator, resolved by the hub. |
 
 ## Namespaces and prefixes

@@ -29,6 +29,7 @@ roles:
 
 api: []
 topics: []
+watches: []
 
 permissions:
   - name: some.capability
@@ -50,14 +51,16 @@ permissions:
 | `roles` | array | No | See [ROLES.md](ROLES.md). |
 | `api` | array | No | Callable capabilities. |
 | `topics` | array | No | Published topics. |
+| `watches` | array | No | Watches callers can attach to; omitting this field means no watches (`[]`). See [WATCH.md](WATCH.md). |
 | `permissions` | array | No | Capability requests, each with a `name` and an array of `reasons`. See [SECURITY.md](SECURITY.md#permissions-api). |
 | `notes` | array | No | Strings containing additional information. |
 
 ## Capabilities
 
-`api` entries declare callable capabilities; `topics` declare broadcasts. See
+`api` entries declare callable capabilities, `topics` declare broadcasts, and
+`watches` declare event streams for callers that attach to them. See
 [GRAMMAR.md](GRAMMAR.md#capability) and [GRAMMAR.md](GRAMMAR.md#broadcast) for
-message syntax and topic ownership.
+message syntax and topic ownership, and [WATCH.md](WATCH.md) for watch behavior.
 
 ```yaml
 ...
@@ -88,18 +91,32 @@ topics:
         type: string
         description: Current time in ISO 8601 format.
 
+watches:
+  - name: clock.alarm
+    description: Sends an event at the selected time, then ends the watch.
+    risk: benign
+    inputs:
+      - name: at
+        type: string
+        required: true
+        description: Alarm time in HH:MM format.
+    outputs:
+      - name: fired
+        type: flag
+        description: Indicates that the alarm fired.
+
 ...
 ```
 
-| Field | API | Topic | Notes |
-|---|---|---|---|
-| `name` | Required | Required | Subject name; `:` is reserved. |
-| `description` | Required | Required | Capability purpose. |
-| `usage` | Required | Required | Array of example calls or `publish` messages. |
-| `risk` | Required | Required | Risk level; see [SECURITY.md](SECURITY.md#risk-levels). |
-| `inputs` | Optional | — | Arguments accepted by a call. |
-| `outputs` | Optional | Optional | Success data returned by a call or fields published on a topic. |
-| `notes` | Optional | Optional | Array of additional guidance. |
+| Field | API | Topic | Watch | Notes |
+|---|---|---|---|---|
+| `name` | Required | Required | Required | Subject name; `:` is reserved. |
+| `description` | Required | Required | Required | Capability purpose. |
+| `usage` | Required | Required | — | Array of example calls or `publish` messages. |
+| `risk` | Required | Required | Required | Risk level; see [SECURITY.md](SECURITY.md#risk-levels). |
+| `inputs` | Optional | — | Optional | Arguments accepted by a call or when attaching to a watch. |
+| `outputs` | Optional | Optional | Optional | Success data from a call, fields published on a topic, or data sent in watch events. |
+| `notes` | Optional | Optional | — | Array of additional guidance. |
 
 Inputs and outputs are arrays of entries with required `name`, `type`, and
 `description` fields and optional `notes`. Inputs may also specify `required`,

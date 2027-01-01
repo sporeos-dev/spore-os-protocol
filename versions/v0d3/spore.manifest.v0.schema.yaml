@@ -115,11 +115,32 @@ properties:
       $ref: "#/definitions/topic_entry"
     default: []
 
+  watches:
+    type: array
+    description: All watches this node exposes.
+    items:
+      $ref: "#/definitions/watch_entry"
+    default: []
+
   permissions:
     type: array
     description: All permissions requests for operation.
     items: 
       $ref: "#/definitions/capability_entry"
+    default: []
+
+  guards:
+    type: array
+    description: Fully qualified request capabilities this node guards.
+    items:
+      type: string
+    default: []
+
+  mutates:
+    type: array
+    description: Fully qualified request capabilities this node mutates.
+    items:
+      type: string
     default: []
 
   notes:
@@ -269,6 +290,35 @@ definitions:
         type: array
         items:
           type: string
+
+  watch_entry:
+    type: object
+    required:
+      - name
+      - description
+      - risk
+    additionalProperties: false
+    properties:
+      name:
+        type: string
+        description: Subject name for this watch.
+        pattern: "^[^:]+$"
+      description:
+        type: string
+        description: Description of the watch.
+      risk:
+        $ref: "#/definitions/risk"
+      inputs:
+        type: array
+        items:
+          $ref: "#/definitions/input"
+        default: []
+        description: Arguments accepted when attaching. Omit if none.
+      outputs:
+        type: array
+        items:
+          $ref: "#/definitions/output"
+        description: Data fields sent in watch events. Omit if none.
 
   capability_entry:
     type: object
